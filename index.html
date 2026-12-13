@@ -3,13 +3,58 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Expense Tracker</title>
+  <title>Project 01</title>
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="output.css">
   <script src="app.js" defer></script>
 </head>
-<body>
-<h1 class="text-3xl font-bold text-blue-600">Expense Tracker</h1>
-<p>Track your spending, one expense at a time.</p>
+<body class="min-h-screen bg-slate-100 p-6 text-slate-800">
+  <main class="mx-auto max-w-lg">
+    <header class="mb-8 text-center">
+      <h1 class="text-3xl font-bold text-blue-600">Expense Tracker</h1>
+      <p class="mt-2 text-slate-500">Track your spending, one expense at a time.</p>
+    </header>
+
+    <section class="rounded-xl bg-white p-6 shadow-sm">
+      <h2 class="mb-4 text-xl font-semibold">Add an expense</h2>
+
+      <form id="expense-form" class="space-y-4">
+        <div>
+          <label for="expense-name" class="mb-1 block font-medium">
+            Expense name
+          </label>
+          <input
+            id="expense-name"
+            type="text"
+            placeholder="e.g. Lunch"
+            required
+            class="w-full rounded-lg border border-slate-300 p-3"
+          >
+        </div>
+
+        <div>
+          <label for="expense-amount" class="mb-1 block font-medium">
+            Amount
+          </label>
+          <input
+            id="expense-amount"
+            type="number"
+            placeholder="e.g. 500"
+            min="0.01"
+            step="0.01"
+            required
+            class="w-full rounded-lg border border-slate-300 p-3"
+          >
+        </div>
+
+        <button
+          type="submit"
+          class="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700"
+        >
+          Add expense
+        </button>
+      </form>
+    </section>
+  </main>
 </body>
 </html>
