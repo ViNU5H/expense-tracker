@@ -86,6 +86,7 @@ expenseForm.addEventListener("submit", function (event) {
   saveExpenses();
   renderExpenses();
   expenseForm.reset();
+  expenseName.focus();
 });
 
 // Show any expenses saved during an earlier visit.
