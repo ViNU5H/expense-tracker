@@ -20,6 +20,7 @@ function saveExpenses() {
 function renderExpenses() {
   // Clear the old list before rebuilding it.
   expenseList.innerHTML = "";
+  document.querySelector("#clear-all").disabled = expenses.length === 0;
   const selectedDate = filterDate.value;
   emptyMessage.hidden = expenses.some(
     (expense) => !selectedDate || expense.date === selectedDate,

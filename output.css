@@ -353,6 +353,12 @@
       color: var(--color-red-800);
     }
   }
+  .disabled\:cursor-not-allowed:disabled {
+    cursor: not-allowed;
+  }
+  .disabled\:opacity-40:disabled {
+    opacity: 40%;
+  }
 }
 @property --tw-space-y-reverse {
   syntax: "*";
