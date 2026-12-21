@@ -53,8 +53,21 @@
       <h2 class="mb-4 text-xl font-semibold">Expenses</h2>
       <p id="expense-count" class="mb-4 text-sm text-slate-500">0 expenses</p>
       <p class="mt-4 border-t border-slate-200 pt-4 text-lg font-semibold">
-        Total: <span id="total-amount">0.00</span>
+        Total (all expenses): <span id="total-amount">0.00</span>
       </p>
+      <div class="mb-4">
+        <label for="filter-date" class="mb-1 block font-medium">
+          Filter by date
+        </label>
+
+        <div class="flex gap-2">
+          <input id="filter-date" type="date" class="w-full rounded-lg border border-slate-300 p-3">
+
+          <button id="clear-filter" type="button" class="rounded-lg border border-slate-300 px-4 hover:bg-slate-100">
+            Clear
+          </button>
+        </div>
+      </div>
       <ul id="expense-list" class="space-y-3"></ul>
       <p id="empty-message" class="text-slate-500">No expenses yet. Add one to get started!</p>
     </section>
