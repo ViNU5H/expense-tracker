@@ -3,25 +3,81 @@ const expenseName = document.querySelector("#expense-name");
 const expenseAmount = document.querySelector("#expense-amount");
 const expenseList = document.querySelector("#expense-list");
 const totalAmount = document.querySelector("#total-amount");
-let total = 0;
+const emptyMessage = document.querySelector("#empty-message");
+const expenseDate = document.querySelector("#expense-date");
+const expenseCount = document.querySelector("#expense-count");
+
+// Load saved expenses, or start with an empty array.
+const savedExpenses = localStorage.getItem("expenses");
+let expenses = savedExpenses ? JSON.parse(savedExpenses) : [];
+
+function saveExpenses() {
+  localStorage.setItem("expenses", JSON.stringify(expenses));
+}
+
+function renderExpenses() {
+  // Clear the old list before rebuilding it.
+  expenseList.innerHTML = "";
+  emptyMessage.hidden = expenses.length > 0;
+  expenseCount.textContent = `${expenses.length} ${expenses.length === 1 ? "expense" : "expenses"}`;
+
+  let total = 0;
+
+  expenses.forEach(function (expense, index) {
+    const listItem = document.createElement("li");
+    listItem.className = "flex justify-between rounded-lg bg-slate-100 p-3";
+
+    const expenseText = document.createElement("span");
+    const dateText = expense.date || "No date";
+    expenseText.textContent = `${expense.name} — ${expense.amount.toFixed(2)} - ${dateText}`;
+
+    const deleteButton = document.createElement("button");
+    deleteButton.textContent = "Delete";
+    deleteButton.className = "font-medium text-red-600 hover:text-red-800";
+
+    deleteButton.addEventListener("click", function () {
+      expenses.splice(index, 1);
+      saveExpenses();
+      renderExpenses();
+    });
+
+    listItem.appendChild(expenseText);
+    listItem.appendChild(deleteButton);
+    expenseList.appendChild(listItem);
+
+    total = total + expense.amount;
+  });
+
+  totalAmount.textContent = total.toFixed(2);
+}
 
 expenseForm.addEventListener("submit", function (event) {
   event.preventDefault();
 
   const name = expenseName.value.trim();
   const amount = Number(expenseAmount.value);
+  const date = expenseDate.value;
 
   if (name === "") {
     alert("Please enter an expense name.");
     return;
   }
 
-  const listItem = document.createElement("li");
-  listItem.className = "flex justify-between rounded-lg bg-slate-100 p-3";
-  listItem.textContent = `${name} — ${amount.toFixed(2)}`;
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Please enter an amount greater than zero.");
+    return;
+  }
+  const expense = {
+    name: name,
+    amount: amount,
+    date: date,
+  };
 
-  expenseList.appendChild(listItem);
-  total = total + amount;
-  totalAmount.textContent = total.toFixed(2);
+  expenses.push(expense);
+  saveExpenses();
+  renderExpenses();
   expenseForm.reset();
 });
+
+// Show any expenses saved during an earlier visit.
+renderExpenses();

@@ -5,7 +5,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Expense Tracker</title>
-  <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="output.css" />
   <script src="app.js" defer></script>
 </head>
@@ -39,6 +38,12 @@
             class="w-full rounded-lg border border-slate-300 p-3" />
         </div>
 
+        <div>
+          <label for="expense-date" class="mb-1 block font-medium">
+            Date
+          </label>
+          <input id="expense-date" type="date" required class="w-full rounded-lg border border-slate-300 p-3">
+        </div>
         <button type="submit" class="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700">
           Add expense
         </button>
@@ -46,10 +51,12 @@
     </section>
     <section class="mt-6 rounded-xl bg-white p-6 shadow-sm">
       <h2 class="mb-4 text-xl font-semibold">Expenses</h2>
+      <p id="expense-count" class="mb-4 text-sm text-slate-500">0 expenses</p>
       <p class="mt-4 border-t border-slate-200 pt-4 text-lg font-semibold">
         Total: <span id="total-amount">0.00</span>
       </p>
       <ul id="expense-list" class="space-y-3"></ul>
+      <p id="empty-message" class="text-slate-500">No expenses yet. Add one to get started!</p>
     </section>
   </main>
 </body>
