@@ -44,6 +44,7 @@ function renderExpenses() {
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
+    deleteButton.setAttribute("aria-label", `Delete ${expense.name}`);
     deleteButton.className = "font-medium text-red-600 hover:text-red-800";
 
     deleteButton.addEventListener("click", function () {
