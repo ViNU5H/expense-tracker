@@ -94,3 +94,10 @@ clearFilter.addEventListener("click", function () {
   filterDate.value = "";
   renderExpenses();
 });
+
+document.querySelector("#clear-all").addEventListener("click", () => {
+  if (expenses.length === 0 || !confirm("Clear all expenses?")) return;
+  expenses = [];
+  saveExpenses();
+  renderExpenses();
+});
