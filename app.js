@@ -55,7 +55,7 @@ function renderExpenses() {
 
     listItem.appendChild(expenseText);
     listItem.appendChild(deleteButton);
-    expenseList.appendChild(listItem);
+    expenseList.prepend(listItem);
   });
 
   totalAmount.textContent = total.toFixed(2);
