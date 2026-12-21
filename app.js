@@ -22,6 +22,7 @@ function renderExpenses() {
   expenseList.innerHTML = "";
   document.querySelector("#clear-all").disabled = expenses.length === 0;
   const selectedDate = filterDate.value;
+  clearFilter.disabled = selectedDate === "";
   emptyMessage.hidden = expenses.some(
     (expense) => !selectedDate || expense.date === selectedDate,
   );

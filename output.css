@@ -359,6 +359,9 @@
   .disabled\:opacity-40:disabled {
     opacity: 40%;
   }
+  .disabled\:opacity-50:disabled {
+    opacity: 50%;
+  }
 }
 @property --tw-space-y-reverse {
   syntax: "*";
