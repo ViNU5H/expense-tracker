@@ -1,18 +1,21 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Expense Tracker</title>
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="output.css">
+  <link rel="stylesheet" href="output.css" />
   <script src="app.js" defer></script>
 </head>
+
 <body class="min-h-screen bg-slate-100 p-6 text-slate-800">
   <main class="mx-auto max-w-lg">
     <header class="mb-8 text-center">
       <h1 class="text-3xl font-bold text-blue-600">Expense Tracker</h1>
-      <p class="mt-2 text-slate-500">Track your spending, one expense at a time.</p>
+      <p class="mt-2 text-slate-500">
+        Track your spending, one expense at a time.
+      </p>
     </header>
 
     <section class="rounded-xl bg-white p-6 shadow-sm">
@@ -23,38 +26,56 @@
           <label for="expense-name" class="mb-1 block font-medium">
             Expense name
           </label>
-          <input
-            id="expense-name"
-            type="text"
-            placeholder="e.g. Lunch"
-            required
-            class="w-full rounded-lg border border-slate-300 p-3"
-          >
+          <input id="expense-name" type="text" placeholder="e.g. Lunch" required
+            class="w-full rounded-lg border border-slate-300 p-3" />
         </div>
 
         <div>
           <label for="expense-amount" class="mb-1 block font-medium">
             Amount
           </label>
-          <input
-            id="expense-amount"
-            type="number"
-            placeholder="e.g. 500"
-            min="0.01"
-            step="0.01"
-            required
-            class="w-full rounded-lg border border-slate-300 p-3"
-          >
+          <input id="expense-amount" type="number" placeholder="e.g. 500" min="0.01" step="0.01" required
+            class="w-full rounded-lg border border-slate-300 p-3" />
         </div>
 
-        <button
-          type="submit"
-          class="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700"
-        >
+        <div>
+          <label for="expense-date" class="mb-1 block font-medium">
+            Date
+          </label>
+          <input id="expense-date" type="date" required class="w-full rounded-lg border border-slate-300 p-3">
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-blue-600 p-3 font-semibold text-white hover:bg-blue-700">
           Add expense
         </button>
       </form>
     </section>
+    <section class="mt-6 rounded-xl bg-white p-6 shadow-sm">
+      <h2 class="mb-4 text-xl font-semibold">Expenses</h2>
+      <button id="clear-all" type="button"
+        class="mb-4 rounded-lg bg-red-600 px-4 py-2 font-semibold text-white hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-40">Clear
+        all
+        expenses</button>
+      <p id="expense-count" class="mb-4 text-sm text-slate-500">0 expenses</p>
+      <p class="mt-4 border-t border-slate-200 pt-4 text-lg font-semibold">
+        Total (all expenses): <span id="total-amount">0.00</span>
+      </p>
+      <div class="mb-4">
+        <label for="filter-date" class="mb-1 block font-medium">
+          Filter by date
+        </label>
+
+        <div class="flex gap-2">
+          <input id="filter-date" type="date" class="w-full rounded-lg border border-slate-300 p-3">
+
+          <button id="clear-filter" type="button" class="rounded-lg border border-slate-300 px-4 hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50">
+            Clear
+          </button>
+        </div>
+      </div>
+      <ul id="expense-list" class="space-y-3"></ul>
+      <p id="empty-message" class="text-slate-500">No expenses yet. Add one to get started!</p>
+    </section>
   </main>
 </body>
+
 </html>
