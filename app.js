@@ -39,9 +39,17 @@ function renderExpenses() {
     const listItem = document.createElement("li");
     listItem.className = "flex justify-between rounded-lg bg-slate-100 p-3";
 
-    const expenseText = document.createElement("span");
-    const dateText = expense.date || "No date";
-    expenseText.textContent = `${expense.name} — ${expense.amount.toFixed(2)} - ${dateText}`;
+    const expenseText = document.createElement("div");
+
+    const expenseDetails = document.createElement("p");
+    expenseDetails.textContent = `${expense.name} — ${expense.amount.toFixed(2)}`;
+
+    const expenseDateText = document.createElement("p");
+    expenseDateText.className = "mt-1 text-sm text-slate-500";
+    expenseDateText.textContent = expense.date || "No date";
+
+    expenseText.appendChild(expenseDetails);
+    expenseText.appendChild(expenseDateText);
 
     const deleteButton = document.createElement("button");
     deleteButton.textContent = "Delete";
